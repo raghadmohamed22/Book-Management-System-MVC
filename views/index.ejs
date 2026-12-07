@@ -1,0 +1,65 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Books Library</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    </head>
+    <body>
+    <div class="container">
+        <div class="header">
+        <h1>Books Library</h1>
+        <div class="actions-bar">
+            <form class="search-form" action="/books/search" method="GET">
+            <input type="text" name="query" placeholder="Search by title or author..." />
+            <button class="btn btn-secondary" type="submit">Search</button>
+            </form>
+            <a class="btn btn-primary" href="/books/add">+ Add Book</a>
+        </div>
+        </div>
+
+        <% if (books && books.length > 0) { %>
+        <div class="table-wrapper">
+            <table>
+            <thead>
+                <tr>
+                <th>#</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Year</th>
+                <th>Price</th>
+                <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% books.forEach((book, index) => { %>
+                <tr>
+                    <td><%= index + 1 %></td>
+                    <td><%= book.title %></td>
+                    <td><%= book.author %></td>
+                    <td><%= book.year || "-" %></td>
+                    <td>$<%= book.price %></td>
+                    <td class="table-actions">
+                    <a class="btn btn-info" href="/books/view/<%= book._id %>">View</a>
+                    <a class="btn btn-warning" href="/books/edit/<%= book._id %>">Edit</a>
+                    <form class="delete-form" action="/books/<%= book._id %>?_method=DELETE" method="POST">
+                        <button class="btn btn-danger" type="submit">Delete</button>
+                    </form>
+                    </td>
+                </tr>
+                <% }) %>
+            </tbody>
+            </table>
+        </div>
+        <% } else { %>
+        <div class="empty-state">
+            <p>No books found in the library yet.</p>
+            <br />
+            <a class="btn btn-primary" href="/books/add">Add Your First Book</a>
+        </div>
+        <% } %>
+    </div>
+    <script src="/js/main.js"></script>
+    </body>
+    </html>

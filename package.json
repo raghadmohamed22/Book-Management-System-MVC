@@ -1,0 +1,20 @@
+{
+  "name": "book-management-system-mvc-main",
+  "version": "1.0.0",
+  "description": "A simple Books Library web application built with Node.js, Express js, MongoDB, and EJS using the MVC pattern.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "method-override": "^3.0.0",
+    "mongoose": "^9.13.2"
+  }
+}
